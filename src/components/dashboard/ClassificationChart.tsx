@@ -71,7 +71,10 @@ export function ClassificationChart({ data }: ClassificationChartProps) {
           padding: 15,
           usePointStyle: true,
           pointStyle: 'circle' as const,
-          pointStyleWidth: 10,
+          // pointStyleWidth must equal the rendered box height (= font.size * 1.2 ≈ 14.4px).
+          // Setting it to 12 gives a square aspect ratio → perfect circle.
+          pointStyleWidth: 12,
+          boxHeight: 12,
         }
       },
       tooltip: {

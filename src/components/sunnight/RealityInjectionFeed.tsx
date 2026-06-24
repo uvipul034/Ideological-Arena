@@ -2,8 +2,15 @@ import { useState, useEffect } from 'react';
 import type { ReactNode } from 'react';
 import { supabase } from '@/db/supabase';
 import { Badge } from '@/components/ui/badge';
-import { Loader2, Radio, Globe, Cpu, Zap, Star } from 'lucide-react';
+import { Loader2, Radio, Globe, Cpu, Zap, Star, Play, FileText } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
+
+export interface MediaItem {
+  media_type: 'image' | 'video' | 'document';
+  media_url: string;
+  file_name: string;
+  file_size: number;
+}
 
 export interface GlobalUpdate {
   id: string;
@@ -11,6 +18,7 @@ export interface GlobalUpdate {
   body_content: string;
   category: string;
   cover_image: string | null;
+  media_items: MediaItem[];
   is_published: boolean;
   created_at: string;
   updated_at: string;
@@ -127,6 +135,38 @@ export function RealityInjectionFeed() {
                     <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3 text-pretty">
                       {snippet(u.body_content)}
                     </p>
+                  )}
+
+                  {/* Attached media */}
+                  {u.media_items?.length > 0 && (
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      {u.media_items.map((m, i) => {
+                        if (m.media_type === 'image') return (
+                          <a key={i} href={m.media_url} target="_blank" rel="noopener noreferrer"
+                            className="h-20 w-20 rounded-lg overflow-hidden border border-border shrink-0 block">
+                            <img src={m.media_url} alt={m.file_name} className="h-full w-full object-cover" />
+                          </a>
+                        );
+                        if (m.media_type === 'video') return (
+                          <div key={i} className="relative h-24 w-36 rounded-lg overflow-hidden border border-border bg-black shrink-0">
+                            <video src={m.media_url} className="h-full w-full object-cover opacity-80" />
+                            <div className="absolute inset-0 flex items-center justify-center">
+                              <a href={m.media_url} target="_blank" rel="noopener noreferrer"
+                                className="h-9 w-9 rounded-full bg-black/60 flex items-center justify-center hover:bg-black/80 transition-colors">
+                                <Play className="h-4 w-4 text-white fill-white" />
+                              </a>
+                            </div>
+                          </div>
+                        );
+                        return (
+                          <a key={i} href={m.media_url} target="_blank" rel="noopener noreferrer"
+                            className="flex items-center gap-2 px-3 py-2 rounded-lg border border-border bg-muted/40 hover:bg-muted/70 transition-colors text-xs text-foreground shrink-0">
+                            <FileText className="h-4 w-4 text-primary shrink-0" />
+                            <span className="truncate max-w-[120px]">{m.file_name}</span>
+                          </a>
+                        );
+                      })}
+                    </div>
                   )}
                 </div>
               </article>
