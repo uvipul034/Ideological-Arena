@@ -29,15 +29,15 @@
     --primary-foreground: 0 0% 100%;
     --primary-glow: 181 60% 38%;
 
-    /* Muted Gold secondary */
-    --secondary: 42 55% 60%;              /* Muted Gold #C9A84C */
+    /* Muted Violet secondary — replaces Gold */
+    --secondary: 262 45% 58%;              /* Muted Violet #8B6BC4 */
     --secondary-foreground: 0 0% 100%;
 
     --muted: 38 20% 91%;                  /* Soft beige muted */
     --muted-foreground: 210 12% 46%;      /* Mid-gray readable */
 
-    --accent: 42 55% 60%;                 /* Muted Gold accent */
-    --accent-foreground: 210 15% 18%;
+    --accent: 262 45% 58%;                 /* Violet accent */
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
@@ -55,10 +55,10 @@
     --chart-cml: 38 88% 50%;
     --chart-mv: 0 72% 51%;
     --chart-1: 181 60% 28%;
-    --chart-2: 42 55% 60%;
+    --chart-2: 262 45% 58%;
     --chart-3: 152 55% 38%;
     --chart-4: 204 70% 42%;
-    --chart-5: 270 45% 55%;
+    --chart-5: 320 50% 55%;
 
     --sidebar-background: 38 25% 95%;
     --sidebar-foreground: 210 15% 18%;
@@ -84,20 +84,20 @@
     --card-foreground: 210 40% 98%;
     --popover: 224 38% 13%;
     --popover-foreground: 210 40% 98%;
-    --primary: 43 87% 69%;               /* Champagne Gold */
+    --primary: 262 60% 68%;               /* Champagne Gold */
     --primary-foreground: 228 58% 11%;
-    --primary-glow: 43 90% 75%;
+    --primary-glow: 262 65% 75%;
     --secondary: 192 73% 59%;            /* Electric Cyan */
     --secondary-foreground: 228 58% 11%;
     --muted: 224 35% 20%;
     --muted-foreground: 215 20% 58%;
-    --accent: 43 87% 69%;
+    --accent: 262 60% 68%;
     --accent-foreground: 228 58% 11%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 210 40% 98%;
     --border: 224 30% 26%;
     --input: 224 30% 22%;
-    --ring: 43 87% 69%;
+    --ring: 262 60% 68%;
     --success: 142 71% 45%;
     --warning: 38 92% 50%;
     --info: 192 73% 59%;
@@ -105,19 +105,19 @@
     --chart-pns: 207 90% 54%;
     --chart-cml: 36 100% 50%;
     --chart-mv: 4 90% 58%;
-    --chart-1: 43 87% 69%;
+    --chart-1: 262 60% 68%;
     --chart-2: 192 73% 59%;
     --chart-3: 142 71% 45%;
     --chart-4: 207 90% 54%;
     --chart-5: 280 60% 65%;
     --sidebar-background: 224 42% 13%;
     --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 43 87% 69%;
+    --sidebar-primary: 262 60% 68%;
     --sidebar-primary-foreground: 228 58% 11%;
     --sidebar-accent: 224 35% 20%;
     --sidebar-accent-foreground: 210 40% 98%;
     --sidebar-border: 224 30% 22%;
-    --sidebar-ring: 43 87% 69%;
+    --sidebar-ring: 262 60% 68%;
     /* Glassmorphism tokens */
     --glass-bg: 224 38% 15% / 0.6;
     --glass-border: 210 40% 98% / 0.10;
@@ -141,7 +141,7 @@
   :root body {
     background-image:
       radial-gradient(ellipse at 15% 30%, hsl(181 60% 28% / 0.04) 0%, transparent 55%),
-      radial-gradient(ellipse at 85% 70%, hsl(42 55% 60% / 0.06) 0%, transparent 55%);
+      radial-gradient(ellipse at 85% 70%, hsl(262 45% 58% / 0.05) 0%, transparent 55%);
     background-attachment: fixed;
   }
 
@@ -150,7 +150,7 @@
     background-image:
       radial-gradient(ellipse at 20% 50%, hsl(224 42% 20% / 0.4) 0%, transparent 60%),
       radial-gradient(ellipse at 80% 20%, hsl(192 73% 30% / 0.15) 0%, transparent 50%),
-      radial-gradient(ellipse at 60% 80%, hsl(43 87% 30% / 0.10) 0%, transparent 50%);
+      radial-gradient(ellipse at 60% 80%, hsl(262 55% 30% / 0.10) 0%, transparent 50%);
     background-attachment: fixed;
   }
 
@@ -234,10 +234,10 @@
     text-shadow: 0 0 10px hsl(var(--primary-glow) / 0.5), 0 0 20px hsl(var(--primary-glow) / 0.3);
   }
   .glow-gold {
-    text-shadow: 0 0 12px hsl(42 55% 60% / 0.7), 0 0 24px hsl(42 55% 60% / 0.35);
+    text-shadow: 0 0 12px hsl(262 45% 58% / 0.7), 0 0 24px hsl(262 45% 58% / 0.35);
   }
   .dark .glow-gold {
-    text-shadow: 0 0 12px hsl(43 87% 69% / 0.9), 0 0 24px hsl(43 87% 69% / 0.5);
+    text-shadow: 0 0 12px hsl(262 60% 68% / 0.9), 0 0 24px hsl(262 60% 68% / 0.5);
   }
   .glow-teal {
     text-shadow: 0 0 12px hsl(181 60% 28% / 0.7), 0 0 24px hsl(181 60% 28% / 0.35);
@@ -252,10 +252,10 @@
     box-shadow: 0 0 20px hsl(var(--primary) / 0.25), 0 8px 24px hsl(228 58% 5% / 0.50);
   }
   .shadow-glow-gold {
-    box-shadow: 0 0 16px hsl(42 55% 60% / 0.22), 0 4px 12px hsl(210 15% 18% / 0.10);
+    box-shadow: 0 0 16px hsl(262 45% 58% / 0.22), 0 4px 12px hsl(210 15% 18% / 0.10);
   }
   .dark .shadow-glow-gold {
-    box-shadow: 0 0 20px hsl(43 87% 69% / 0.35), 0 4px 16px hsl(228 58% 5% / 0.60);
+    box-shadow: 0 0 20px hsl(262 60% 68% / 0.35), 0 4px 16px hsl(228 58% 5% / 0.60);
   }
   .shadow-glow-accent {
     box-shadow: 0 0 20px hsl(var(--accent) / 0.25), 0 0 40px hsl(var(--accent) / 0.12);
@@ -270,7 +270,7 @@
     box-shadow: 0 0 20px hsl(var(--primary) / 0.30), 0 6px 20px hsl(210 15% 18% / 0.12);
   }
   .dark .btn-elegant:hover {
-    box-shadow: 0 0 20px hsl(43 87% 69% / 0.45), 0 6px 20px hsl(228 58% 5% / 0.50);
+    box-shadow: 0 0 20px hsl(262 60% 68% / 0.45), 0 6px 20px hsl(228 58% 5% / 0.50);
   }
 
   /* ── Feed item entrance animation ────────────────────────────── */
@@ -284,13 +284,13 @@
 
   /* ── Gradient text ───────────────────────────────────────────── */
   .gradient-text {
-    background: linear-gradient(135deg, hsl(181 60% 32%), hsl(42 55% 55%));
+    background: linear-gradient(135deg, hsl(181 60% 32%), hsl(262 45% 58%));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
   .dark .gradient-text {
-    background: linear-gradient(135deg, hsl(43 87% 69%), hsl(192 73% 59%));
+    background: linear-gradient(135deg, hsl(262 60% 68%), hsl(192 73% 59%));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -303,7 +303,7 @@
     border: none;
   }
   .dark .teal-divider {
-    background: linear-gradient(90deg, transparent, hsl(43 87% 69% / 0.4), transparent);
+    background: linear-gradient(90deg, transparent, hsl(262 60% 68% / 0.4), transparent);
   }
 
   /* ── Pulse animations ─────────────────────────────────────────── */

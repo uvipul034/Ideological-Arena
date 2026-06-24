@@ -1,71 +1,64 @@
 import { useEffect, useRef } from 'react';
 import {
   Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
+  BubbleController,
   PointElement,
-  LineElement,
-  Title,
+  LinearScale,
   Tooltip,
-  Legend,
-  Filler
+  Legend
 } from 'chart.js';
-import { Scatter } from 'react-chartjs-2';
+import { Bubble } from 'react-chartjs-2';
 import type { ClassificationData } from '@/types';
 import { QUADRANT_INFO } from '@/lib/constants/quadrants';
 
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  Title,
-  Tooltip,
-  Legend,
-  Filler
-);
+ChartJS.register(BubbleController, PointElement, LinearScale, Tooltip, Legend);
 
 interface ClassificationChartProps {
   data: ClassificationData[];
 }
 
 export function ClassificationChart({ data }: ClassificationChartProps) {
-  const chartRef = useRef<ChartJS<'scatter'>>(null);
+  const chartRef = useRef<any>(null);
+
+  const isDark = () => document.documentElement.classList.contains('dark');
+  const gridColor   = () => isDark() ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.08)';
+  const borderColor = () => isDark() ? 'rgba(255,255,255,0.28)' : 'rgba(0,0,0,0.18)';
+  const legendColor = () => isDark() ? 'hsl(210,40%,92%)' : 'hsl(210,15%,20%)';
 
   const chartData = {
     datasets: [
       {
         label: 'Deep Dank Scholar',
-        data: [{ x: -50, y: 50, r: (data.find(d => d.quadrant === 'DDS')?.count || 0) * 2 }],
-        backgroundColor: 'rgba(76, 175, 80, 0.6)',
+        data: [{ x: -50, y: 50, r: Math.max(6, (data.find(d => d.quadrant === 'DDS')?.count || 0) * 2) }],
+        backgroundColor: 'rgba(76, 175, 80, 0.55)',
         borderColor: QUADRANT_INFO.DDS.color,
         borderWidth: 2
       },
       {
         label: 'Pure Normie Strategist',
-        data: [{ x: 50, y: 50, r: (data.find(d => d.quadrant === 'PNS')?.count || 0) * 2 }],
-        backgroundColor: 'rgba(33, 150, 243, 0.6)',
+        data: [{ x: 50, y: 50, r: Math.max(6, (data.find(d => d.quadrant === 'PNS')?.count || 0) * 2) }],
+        backgroundColor: 'rgba(33, 150, 243, 0.55)',
         borderColor: QUADRANT_INFO.PNS.color,
         borderWidth: 2
       },
       {
         label: 'Casual Memelord',
-        data: [{ x: -50, y: -50, r: (data.find(d => d.quadrant === 'CML')?.count || 0) * 2 }],
-        backgroundColor: 'rgba(255, 152, 0, 0.6)',
+        data: [{ x: -50, y: -50, r: Math.max(6, (data.find(d => d.quadrant === 'CML')?.count || 0) * 2) }],
+        backgroundColor: 'rgba(255, 152, 0, 0.55)',
         borderColor: QUADRANT_INFO.CML.color,
         borderWidth: 2
       },
       {
         label: 'Mainstream Voter',
-        data: [{ x: 50, y: -50, r: (data.find(d => d.quadrant === 'MV')?.count || 0) * 2 }],
-        backgroundColor: 'rgba(244, 67, 54, 0.6)',
+        data: [{ x: 50, y: -50, r: Math.max(6, (data.find(d => d.quadrant === 'MV')?.count || 0) * 2) }],
+        backgroundColor: 'rgba(244, 67, 54, 0.55)',
         borderColor: QUADRANT_INFO.MV.color,
         borderWidth: 2
       }
     ]
   };
 
-  const options = {
+  const buildOptions = () => ({
     responsive: true,
     maintainAspectRatio: true,
     aspectRatio: 1,
@@ -74,18 +67,18 @@ export function ClassificationChart({ data }: ClassificationChartProps) {
         display: true,
         position: 'bottom' as const,
         labels: {
-          color: 'hsl(240, 10%, 92%)',
-          font: {
-            size: 12
-          },
-          padding: 15
+          color: legendColor(),
+          font: { size: 12 },
+          padding: 15,
+          usePointStyle: true,
+          pointStyleWidth: 10,
         }
       },
       tooltip: {
         callbacks: {
           label: (context: any) => {
             const label = context.dataset.label || '';
-            const count = Math.round(context.raw.r / 2);
+            const count = Math.max(0, Math.round((context.raw.r - 6) / 2));
             return `${label}: ${count} users`;
           }
         }
@@ -95,45 +88,44 @@ export function ClassificationChart({ data }: ClassificationChartProps) {
       x: {
         min: -100,
         max: 100,
-        grid: {
-          color: 'rgba(255, 255, 255, 0.1)',
-          lineWidth: 1
-        },
-        ticks: {
-          display: false
-        },
-        border: {
-          color: 'rgba(255, 255, 255, 0.3)'
-        }
+        grid: { color: gridColor(), lineWidth: 1 },
+        ticks: { display: false },
+        border: { color: borderColor() }
       },
       y: {
         min: -100,
         max: 100,
-        grid: {
-          color: 'rgba(255, 255, 255, 0.1)',
-          lineWidth: 1
-        },
-        ticks: {
-          display: false
-        },
-        border: {
-          color: 'rgba(255, 255, 255, 0.3)'
-        }
+        grid: { color: gridColor(), lineWidth: 1 },
+        ticks: { display: false },
+        border: { color: borderColor() }
       }
     }
-  };
+  });
+
+  // Update chart colors when theme class changes
+  useEffect(() => {
+    const observer = new MutationObserver(() => {
+      const chart = chartRef.current;
+      if (!chart) return;
+      chart.options.plugins.legend.labels.color = legendColor();
+      chart.options.scales.x.grid.color = gridColor();
+      chart.options.scales.x.border.color = borderColor();
+      chart.options.scales.y.grid.color = gridColor();
+      chart.options.scales.y.border.color = borderColor();
+      chart.update('none');
+    });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
-    const chart = chartRef.current;
-    if (chart) {
-      chart.update();
-    }
+    chartRef.current?.update();
   }, [data]);
 
   return (
     <div className="w-full h-full flex items-center justify-center p-4">
       <div className="w-full max-w-2xl aspect-square">
-        <Scatter ref={chartRef} data={chartData} options={options} />
+        <Bubble ref={chartRef} data={chartData} options={buildOptions()} />
       </div>
     </div>
   );

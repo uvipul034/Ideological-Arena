@@ -1166,7 +1166,7 @@ export default function Admin() {
                             <p className="text-sm text-muted-foreground truncate">{user.email || 'No email'}</p>
                             <div className="flex items-center gap-2 mt-1 flex-wrap">
                               <Badge variant={user.is_online ? 'default' : 'outline'} className="gap-1 text-xs">
-                                <div className={`w-2 h-2 rounded-full ${user.is_online ? 'bg-green-500 animate-pulse' : 'bg-gray-500'}`} />
+                                <div className={`w-2 h-2 rounded-full ${user.is_online ? 'bg-green-500 animate-pulse' : 'bg-muted-foreground'}`} />
                                 {user.is_online ? 'Online' : 'Offline'}
                               </Badge>
                               <span className="text-xs text-muted-foreground">

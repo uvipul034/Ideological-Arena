@@ -9,7 +9,8 @@ import { Switch } from '@/components/ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
 import { useTheme } from '@/contexts/ThemeContext';
-import { Loader2, Save, Settings as SettingsIcon, Bell, Lock, Palette, LogOut, User, Monitor, Globe, Shield } from 'lucide-react';
+import { Loader2, Save, Settings as SettingsIcon, Bell, Lock, Palette, LogOut, User, Monitor, Globe, Shield, Accessibility } from 'lucide-react';
+import { AccessibilityControls } from '@/components/dashboard/AccessibilityControls';
 import type { UserSettings } from '@/types';
 
 export default function Settings() {
@@ -204,7 +205,7 @@ export default function Settings() {
           
           <CardContent className="pt-6 relative">
             <Tabs defaultValue="notifications" className="w-full">
-              <TabsList className="grid w-full grid-cols-5 gap-2">
+              <TabsList className="grid w-full grid-cols-6 gap-1">
                 <TabsTrigger value="notifications" className="flex items-center justify-center gap-1">
                   <Bell className="h-4 w-4" />
                   <span className="hidden xl:inline">Notifications</span>
@@ -224,6 +225,10 @@ export default function Settings() {
                 <TabsTrigger value="display" className="flex items-center justify-center gap-1">
                   <Monitor className="h-4 w-4" />
                   <span className="hidden xl:inline">Display</span>
+                </TabsTrigger>
+                <TabsTrigger value="accessibility" className="flex items-center justify-center gap-1">
+                  <Accessibility className="h-4 w-4" />
+                  <span className="hidden xl:inline">Accessibility</span>
                 </TabsTrigger>
               </TabsList>
 
@@ -538,6 +543,22 @@ export default function Settings() {
                   </div>
                 </div>
               </TabsContent>
+
+              <TabsContent value="accessibility" className="space-y-6 mt-6">
+                <div className="space-y-4">
+                  <div className="p-6 rounded-xl border border-primary/20 bg-gradient-to-br from-primary/5 to-transparent">
+                    <Label className="text-base font-semibold flex items-center gap-2 mb-2">
+                      <Accessibility className="h-4 w-4 text-primary" />
+                      Accessibility Settings
+                    </Label>
+                    <p className="text-sm text-muted-foreground mb-6">
+                      Adjust text size, contrast, and motion preferences
+                    </p>
+                    <AccessibilityControls />
+                  </div>
+                </div>
+              </TabsContent>
+
             </Tabs>
           </CardContent>
         </Card>

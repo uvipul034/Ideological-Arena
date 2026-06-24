@@ -66,7 +66,7 @@ export function AdvancedFilters({ onApply }: Props) {
   };
 
   return (
-    <div className="border border-border rounded-lg overflow-hidden">
+    <div className="border border-border rounded-lg">
       <button
         onClick={() => setOpen(o => !o)}
         className="w-full flex items-center justify-between px-3 py-2.5 bg-card hover:bg-muted/50 transition-colors"

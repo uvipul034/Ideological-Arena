@@ -13,7 +13,7 @@ import { PerformanceAnalytics } from '@/components/dashboard/PerformanceAnalytic
 import { AdvancedFilters } from '@/components/dashboard/AdvancedFilters';
 import { ActivityFeed } from '@/components/dashboard/ActivityFeed';
 import { ApiDocumentation } from '@/components/dashboard/ApiDocumentation';
-import { AccessibilityControls, loadA11ySettings } from '@/components/dashboard/AccessibilityControls';
+import { loadA11ySettings } from '@/components/dashboard/AccessibilityControls';
 import { SkeletonTable } from '@/components/dashboard/SkeletonTable';
 import { MultiStepWizard } from '@/components/dashboard/MultiStepWizard';
 import { DashboardCustomizer, loadLayout } from '@/components/dashboard/DashboardCustomizer';
@@ -76,7 +76,6 @@ function SidebarContent({ onApplyFilters, onQuickAction, onClose }: SidebarConte
       <AdvancedFilters onApply={onApplyFilters} />
       <ActivityFeed />
       <ApiDocumentation />
-      <AccessibilityControls />
       <div className="border border-border rounded-lg overflow-hidden">
         <div className="px-3 py-2.5 bg-card">
           <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2.5">Quick Actions</p>

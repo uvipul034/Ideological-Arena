@@ -298,7 +298,8 @@ export function ChatPanel({ open, onOpenChange, currentUserId, unreadCount, onRe
         {/* ── Header ── */}
         <SheetHeader className="px-4 py-3 border-b border-border/60">
           <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2.5 min-w-0">
+            {/* Left: back button + title + online count */}
+            <div className="flex items-center gap-2 min-w-0 flex-1">
               {selectedUser && activeTab === 'dm' ? (
                 <Button variant="ghost" size="sm" className="h-7 w-7 p-0 shrink-0" onClick={() => setSelectedUser(null)}>
                   <ChevronLeft className="h-4 w-4" />
@@ -310,7 +311,6 @@ export function ChatPanel({ open, onOpenChange, currentUserId, unreadCount, onRe
               {selectedUser && activeTab === 'dm' && (
                 <Circle className={`h-2 w-2 fill-current shrink-0 ${selectedUser.is_online ? 'text-green-500' : 'text-muted-foreground'}`} />
               )}
-              {/* Online count in global */}
               {(!selectedUser || activeTab === 'global') && (
                 <span className="text-[11px] text-muted-foreground flex items-center gap-1 shrink-0">
                   <Users className="h-3 w-3" />{onlineCount} online
@@ -318,28 +318,28 @@ export function ChatPanel({ open, onOpenChange, currentUserId, unreadCount, onRe
               )}
             </div>
 
-            {/* Live button — admin only */}
-            {currentUserRole === 'admin' && (
-              <button
-                onClick={handleLiveToggle}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-semibold transition-all duration-200 shrink-0 ${
-                  isLive
-                    ? 'bg-green-500/15 text-green-600 border border-green-500/40 hover:bg-green-500/25'
-                    : 'bg-muted text-muted-foreground border border-border hover:text-foreground'
-                }`}
-                title={isLive ? 'End live session' : 'Start live session'}
-              >
-                <span className={`h-2 w-2 rounded-full shrink-0 ${isLive ? 'bg-green-500 live-dot' : 'bg-muted-foreground'}`} />
-                {isLive ? 'LIVE' : 'Go Live'}
-              </button>
-            )}
-
-            {/* Live viewer badge — non-admin */}
-            {currentUserRole !== 'admin' && isLive && (
-              <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-green-500/10 text-green-600 border border-green-500/30 text-[11px] font-semibold shrink-0">
-                <span className="h-2 w-2 rounded-full bg-green-500 live-dot" />LIVE
-              </span>
-            )}
+            {/* Right: Live button only — Sheet close X is handled by shadcn automatically */}
+            <div className="shrink-0">
+              {currentUserRole === 'admin' && (
+                <button
+                  onClick={handleLiveToggle}
+                  className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-semibold transition-all duration-200 ${
+                    isLive
+                      ? 'bg-green-500/15 text-green-700 border border-green-500/40 hover:bg-green-500/25'
+                      : 'bg-muted text-muted-foreground border border-border hover:text-foreground'
+                  }`}
+                  title={isLive ? 'End live session' : 'Start live session'}
+                >
+                  <span className={`h-2.5 w-2.5 rounded-full shrink-0 ${isLive ? 'bg-green-500 live-dot' : 'bg-muted-foreground'}`} />
+                  {isLive ? 'LIVE' : 'Go Live'}
+                </button>
+              )}
+              {currentUserRole !== 'admin' && isLive && (
+                <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-green-500/10 text-green-700 border border-green-500/30 text-[11px] font-semibold">
+                  <span className="h-2.5 w-2.5 rounded-full bg-green-500 live-dot" />LIVE
+                </span>
+              )}
+            </div>
           </div>
         </SheetHeader>
 
@@ -351,7 +351,7 @@ export function ChatPanel({ open, onOpenChange, currentUserId, unreadCount, onRe
           </div>
         )}
 
-        <Tabs value={activeTab} onValueChange={v => { setActiveTab(v as 'global' | 'dm'); setSelectedUser(null); }} className="flex flex-col flex-1 min-h-0">
+        <Tabs value={activeTab} onValueChange={v => { setActiveTab(v as 'global' | 'dm'); setSelectedUser(null); }} className="flex flex-col flex-1 min-h-0 overflow-hidden">
           <TabsList className="w-full grid grid-cols-2 rounded-none border-b border-border/60 h-9 bg-muted/30">
             <TabsTrigger value="global" className="text-xs h-full rounded-none data-[state=active]:text-primary data-[state=active]:border-b-2 data-[state=active]:border-primary">
               Global
@@ -402,7 +402,7 @@ export function ChatPanel({ open, onOpenChange, currentUserId, unreadCount, onRe
           </TabsContent>
 
           {/* ── Direct Messages ── */}
-          <TabsContent value="dm" className="flex-1 flex flex-col min-h-0 mt-0">
+          <TabsContent value="dm" className="flex-1 flex flex-col min-h-0 overflow-hidden mt-0">
             {!selectedUser ? (
               <div className="flex flex-col flex-1 min-h-0">
                 <div className="px-3 py-2 border-b border-border/60 bg-muted/10">
