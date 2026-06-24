@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
+import type { ReactNode } from 'react';
 import { supabase } from '@/db/supabase';
 import { Badge } from '@/components/ui/badge';
-import { Loader2, Radio, Globe, Cpu, Zap, Star, ExternalLink } from 'lucide-react';
+import { Loader2, Radio, Globe, Cpu, Zap, Star } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 
 export interface GlobalUpdate {
@@ -15,7 +16,7 @@ export interface GlobalUpdate {
   updated_at: string;
 }
 
-const CATEGORY_CONFIG: Record<string, { icon: React.ReactNode; color: string }> = {
+const CATEGORY_CONFIG: Record<string, { icon: ReactNode; color: string }> = {
   'World News': { icon: <Globe className="h-3 w-3" />, color: 'bg-blue-500/15 text-blue-600 border-blue-500/30 dark:text-blue-400' },
   'Tech':       { icon: <Cpu  className="h-3 w-3" />, color: 'bg-violet-500/15 text-violet-600 border-violet-500/30 dark:text-violet-400' },
   'Universe':   { icon: <Star className="h-3 w-3" />, color: 'bg-purple-500/15 text-purple-700 border-purple-500/30 dark:text-purple-300' },
