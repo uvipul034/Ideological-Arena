@@ -225,14 +225,15 @@ export default function Header() {
         </div>
 
         {isMenuOpen && (
-          <div className="md:hidden py-4 space-y-2">
+          <div className="md:hidden py-3 border-t border-border/60 max-h-[70vh] overflow-y-auto">
+            <div className="space-y-1">
             {navigation.map((item) => (
               <Link
                 key={item.path}
                 to={item.path}
-                className={`block px-3 py-2 text-base font-medium rounded-md ${
+                className={`block px-3 py-2.5 text-sm font-medium rounded-lg transition-colors ${
                   location.pathname === item.path
-                    ? 'text-primary bg-primary/10'
+                    ? 'text-primary bg-primary/10 font-semibold'
                     : 'text-foreground hover:text-primary hover:bg-primary/5'
                 }`}
                 onClick={() => setIsMenuOpen(false)}
@@ -240,6 +241,7 @@ export default function Header() {
                 {item.name}
               </Link>
             ))}
+            </div>
             {user && profile ? (
               <>
                 <div className="border-t border-border my-2" />

@@ -168,7 +168,15 @@ export default function PostCard({ post, showStatus = false, onDelete }: PostCar
   const [dataLoaded, setDataLoaded] = useState(false);
   const { toast } = useToast();
 
-  const emojiOptions = ['❤️', '👍', '😂', '😮', '😢', '🔥'];
+  const emojiOptions = [
+    { emoji: '👍', label: 'Like' },
+    { emoji: '❤️', label: 'Love' },
+    { emoji: '🤗', label: 'Care' },
+    { emoji: '😄', label: 'Haha' },
+    { emoji: '😮', label: 'Wow' },
+    { emoji: '😢', label: 'Sad' },
+    { emoji: '😡', label: 'Angry' },
+  ];
 
   // Sync with context if available
   useEffect(() => {
@@ -542,17 +550,21 @@ export default function PostCard({ post, showStatus = false, onDelete }: PostCar
               </DialogDescription>
             </DialogHeader>
             <div className="space-y-4">
-              <div className="flex gap-2 flex-wrap">
-                {emojiOptions.map((emoji) => (
-                  <Button
+              <div className="flex gap-3 flex-wrap justify-center">
+                {emojiOptions.map(({ emoji, label }) => (
+                  <button
                     key={emoji}
-                    variant={userReaction === emoji ? 'default' : 'outline'}
-                    size="lg"
                     onClick={() => handleReaction(emoji)}
-                    className="text-2xl"
+                    title={label}
+                    className={`flex flex-col items-center gap-1 p-2 rounded-xl transition-all duration-150 hover:scale-125 hover:-translate-y-1 focus:outline-none ${
+                      userReaction === emoji
+                        ? 'bg-primary/15 ring-2 ring-primary scale-110'
+                        : 'hover:bg-muted'
+                    }`}
                   >
-                    {emoji}
-                  </Button>
+                    <span className="text-3xl leading-none select-none">{emoji}</span>
+                    <span className="text-[10px] font-medium text-muted-foreground">{label}</span>
+                  </button>
                 ))}
               </div>
               {Object.keys(reactionCounts).length > 0 && (

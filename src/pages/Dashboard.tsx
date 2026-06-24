@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { supabase } from '@/db/supabase';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -29,129 +29,33 @@ import { QUADRANT_INFO } from '@/lib/constants/quadrants';
 import { toast } from 'sonner';
 import {
   TrendingUp, Users, MessageSquare, Activity, Zap, Target, Award,
-  PanelLeftClose, PanelLeftOpen, Menu, Volume2, VolumeX, Play,
+  PanelLeftClose, PanelLeftOpen, Menu,
 } from 'lucide-react';
 import type { ClassificationData, ActivityLogEntry, QuadrantType } from '@/types';
 
 loadA11ySettings();
 
-// ── Hero Video — plays once with tthe.mpeg audio, then shows poster ──────────
-function HeroVideo() {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const audioRef = useRef<HTMLAudioElement>(null);
-  const [ended, setEnded] = useState(false);
-  const [muted, setMuted] = useState(false);
-  const [playing, setPlaying] = useState(false);
-
-  const syncAudio = useCallback(() => {
-    const video = videoRef.current;
-    const audio = audioRef.current;
-    if (!video || !audio) return;
-    audio.currentTime = video.currentTime;
-    if (!muted) audio.play().catch(() => {});
-  }, [muted]);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    const audio = audioRef.current;
-    if (!video || !audio) return;
-
-    const handleEnded = () => {
-      setEnded(true);
-      audio.pause();
-    };
-    const handlePlay = () => {
-      setPlaying(true);
-      if (!muted) audio.play().catch(() => {});
-    };
-    const handlePause = () => {
-      audio.pause();
-    };
-
-    video.addEventListener('ended', handleEnded);
-    video.addEventListener('play', handlePlay);
-    video.addEventListener('pause', handlePause);
-    return () => {
-      video.removeEventListener('ended', handleEnded);
-      video.removeEventListener('play', handlePlay);
-      video.removeEventListener('pause', handlePause);
-    };
-  }, [muted]);
-
-  useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    if (muted) audio.pause();
-    else if (playing && !ended) audio.play().catch(() => {});
-  }, [muted, playing, ended]);
-
-  const toggleMute = () => {
-    setMuted(m => !m);
-  };
-
-  const replay = () => {
-    const video = videoRef.current;
-    const audio = audioRef.current;
-    if (!video || !audio) return;
-    setEnded(false);
-    video.currentTime = 0;
-    audio.currentTime = 0;
-    video.play().catch(() => {});
-  };
-
+// ── Hero Image — replaces video on the Zenith/Dashboard page ─────────────────
+function HeroImage() {
   return (
-    <div className="relative w-full rounded-2xl overflow-hidden bg-black group">
-      {/* Hidden audio track */}
-      <audio ref={audioRef} src="/tthe.mpeg" preload="auto" />
-
-      {/* Video — hidden once ended, poster shown instead */}
-      <video
-        ref={videoRef}
-        src="/iaaaa.mp4"
-        autoPlay
-        muted
-        playsInline
-        onPlay={syncAudio}
-        className={`w-full object-cover max-h-[300px] md:max-h-[380px] transition-opacity duration-500 ${ended ? 'opacity-0 absolute inset-0' : 'opacity-100'}`}
-      />
-
-      {/* Poster shown after video ends */}
-      {ended && (
-        <div className="w-full max-h-[300px] md:max-h-[380px] min-h-[200px] flex items-center justify-center bg-gradient-to-br from-slate-900 via-[#0B132B] to-[#1C2541]">
-          <div className="text-center space-y-3 px-6">
-            <div className="w-16 h-16 rounded-full glass-card flex items-center justify-center mx-auto shadow-glow-gold">
-              <span className="text-2xl font-bold gradient-text">IA</span>
-            </div>
-            <p className="text-foreground/80 text-sm">The Ideological Arena</p>
-            <button
-              onClick={replay}
-              className="flex items-center gap-2 px-4 py-2 rounded-full glass text-sm text-primary hover:shadow-glow-gold transition-all duration-200"
-            >
-              <Play className="h-3.5 w-3.5" /> Replay
-            </button>
-          </div>
+    <div className="relative w-full rounded-2xl overflow-hidden group shadow-glow">
+      {/* Premium framing border */}
+      <div className="absolute inset-0 rounded-2xl ring-1 ring-primary/20 pointer-events-none z-10" />
+      {/* Subtle top vignette */}
+      <div className="absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-background/30 to-transparent pointer-events-none z-10" />
+      {/* Bottom caption bar */}
+      <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-background/70 to-transparent pointer-events-none z-10" />
+      <div className="absolute bottom-4 left-5 z-20 flex items-center gap-2">
+        <div className="w-7 h-7 rounded-lg bg-primary/90 flex items-center justify-center shadow">
+          <span className="text-primary-foreground font-bold text-xs">IA</span>
         </div>
-      )}
-
-      {/* Mute/unmute */}
-      {!ended && (
-        <button
-          onClick={toggleMute}
-          className="absolute bottom-3 right-3 h-8 w-8 rounded-full bg-black/50 flex items-center justify-center text-white hover:bg-black/70 transition-colors z-10"
-        >
-          {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
-        </button>
-      )}
-
-      {/* Corner accents */}
-      {!ended && (
-        <>
-          <div className="absolute top-3 left-3 w-10 h-10 border-l-2 border-t-2 border-green-500/60 rounded-tl-xl animate-pulse pointer-events-none" />
-          <div className="absolute top-3 right-3 w-10 h-10 border-r-2 border-t-2 border-blue-500/60 rounded-tr-xl animate-pulse pointer-events-none" style={{ animationDelay: '0.5s' }} />
-          <div className="absolute bottom-3 left-3 w-10 h-10 border-l-2 border-b-2 border-red-500/60 rounded-bl-xl animate-pulse pointer-events-none" style={{ animationDelay: '1s' }} />
-          <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-background to-transparent pointer-events-none" />
-        </>
-      )}
+        <span className="text-sm font-semibold text-white drop-shadow-md">The Ideological Arena</span>
+      </div>
+      <img
+        src="https://miaoda-conversation-file.s3cdn.medo.dev/user-85lhx65n9f5s/app-85lsm52sqr5t/20260624/iva.jpeg"
+        alt="Ideological Arena — diverse voices converging in debate"
+        className="w-full object-cover max-h-[300px] md:max-h-[400px] transition-transform duration-700 group-hover:scale-[1.02]"
+      />
     </div>
   );
 }
@@ -217,8 +121,8 @@ export default function Dashboard() {
   const [chatOpen, setChatOpen] = useState(false);
   const [unreadChat, setUnreadChat] = useState(0);
 
-  // Hero video — state no longer needed (HeroVideo is self-contained)
-  const videoRef = useRef<HTMLVideoElement | null>(null);
+  // Hero image
+  // (no video state needed)
   const [muted] = useState(true);
 
   useEffect(() => {
@@ -361,7 +265,7 @@ export default function Dashboard() {
           <div className="p-3 md:p-5 xl:p-6 space-y-5">
 
             {/* ── Hero Video ────────────────────────────── */}
-            <HeroVideo />
+            <HeroImage />
 
             {/* ── Stat Cards ────────────────────────────── */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">

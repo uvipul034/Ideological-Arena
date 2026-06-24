@@ -1,70 +1,82 @@
 /* stylelint-disable */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here.
-All colors MUST be HSL.
+/*
+  Design System — Ivory & Teal Premium Theme (light default) + Dark Elegance (dark mode)
+  All colors MUST be HSL.
 */
 
 @layer base {
   :root {
     --radius: 0.75rem;
-    /* ── Dark Elegance palette ─────────────────────────────────────── */
-    /* Deep Midnight Blue base (#0B132B → #1C2541) */
-    --background: 228 58% 11%;          /* #0B132B */
-    --background-secondary: 224 40% 18%; /* #1C2541 */
-    --foreground: 210 40% 98%;           /* Off-White #F8FAFC */
-    --card: 224 38% 15%;
-    --card-foreground: 210 40% 98%;
-    --popover: 224 38% 13%;
-    --popover-foreground: 210 40% 98%;
-    /* Champagne Gold primary (#F4D06F) */
-    --primary: 43 87% 69%;
-    --primary-foreground: 228 58% 11%;
-    --primary-glow: 43 90% 75%;
-    /* Electric Cyan secondary (#48CAE4) */
-    --secondary: 192 73% 59%;
-    --secondary-foreground: 228 58% 11%;
-    --muted: 224 35% 20%;
-    --muted-foreground: 215 20% 58%;     /* Silver-Gray #94A3B8 */
-    --accent: 43 87% 69%;               /* Champagne Gold as accent */
-    --accent-foreground: 228 58% 11%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 224 30% 26%;
-    --input: 224 30% 22%;
-    --ring: 43 87% 69%;
-    --success: 142 71% 45%;
-    --warning: 38 92% 50%;
-    --info: 192 73% 59%;
-    /* Quadrant chart colors */
-    --chart-dds: 142 71% 45%;
-    --chart-pns: 207 90% 54%;
-    --chart-cml: 36 100% 50%;
-    --chart-mv: 4 90% 58%;
-    --chart-1: 43 87% 69%;
-    --chart-2: 192 73% 59%;
-    --chart-3: 142 71% 45%;
-    --chart-4: 207 90% 54%;
-    --chart-5: 280 60% 65%;
-    --sidebar-background: 224 42% 13%;
-    --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 43 87% 69%;
-    --sidebar-primary-foreground: 228 58% 11%;
-    --sidebar-accent: 224 35% 20%;
-    --sidebar-accent-foreground: 210 40% 98%;
-    --sidebar-border: 224 30% 22%;
-    --sidebar-ring: 43 87% 69%;
-    /* Glassmorphism tokens */
-    --glass-bg: 224 38% 15% / 0.6;
-    --glass-border: 210 40% 98% / 0.10;
-    --glass-blur: 12px;
+
+    /* ── Light: Ivory / Beige / Deep Teal / Muted Gold / Charcoal ── */
+    --background: 40 30% 97%;             /* Ivory #F9F6F1 */
+    --background-secondary: 38 25% 93%;   /* Warm Beige #EDE8DF */
+    --foreground: 210 15% 18%;            /* Charcoal #252D35 */
+
+    --card: 0 0% 100%;                    /* Pure white cards */
+    --card-foreground: 210 15% 18%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 15% 18%;
+
+    /* Deep Teal primary */
+    --primary: 181 60% 28%;               /* Deep Teal #1B8080 */
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 181 60% 38%;
+
+    /* Muted Gold secondary */
+    --secondary: 42 55% 60%;              /* Muted Gold #C9A84C */
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 38 20% 91%;                  /* Soft beige muted */
+    --muted-foreground: 210 12% 46%;      /* Mid-gray readable */
+
+    --accent: 42 55% 60%;                 /* Muted Gold accent */
+    --accent-foreground: 210 15% 18%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 38 18% 85%;
+    --input: 38 18% 90%;
+    --ring: 181 60% 28%;
+
+    --success: 152 55% 38%;
+    --warning: 38 88% 50%;
+    --info: 204 70% 42%;
+
+    /* Chart colors */
+    --chart-dds: 152 55% 38%;
+    --chart-pns: 204 70% 42%;
+    --chart-cml: 38 88% 50%;
+    --chart-mv: 0 72% 51%;
+    --chart-1: 181 60% 28%;
+    --chart-2: 42 55% 60%;
+    --chart-3: 152 55% 38%;
+    --chart-4: 204 70% 42%;
+    --chart-5: 270 45% 55%;
+
+    --sidebar-background: 38 25% 95%;
+    --sidebar-foreground: 210 15% 18%;
+    --sidebar-primary: 181 60% 28%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 38 20% 91%;
+    --sidebar-accent-foreground: 210 15% 18%;
+    --sidebar-border: 38 18% 85%;
+    --sidebar-ring: 181 60% 28%;
+
+    /* Glass tokens (light) */
+    --glass-bg: 0 0% 100% / 0.70;
+    --glass-border: 181 60% 28% / 0.12;
+    --glass-blur: 14px;
   }
 
   .dark {
+    /* ── Dark Elegance ── Deep Midnight Blue + Champagne Gold + Electric Cyan ── */
     --background: 228 58% 11%;
     --background-secondary: 224 40% 18%;
     --foreground: 210 40% 98%;
@@ -72,10 +84,10 @@ All colors MUST be HSL.
     --card-foreground: 210 40% 98%;
     --popover: 224 38% 13%;
     --popover-foreground: 210 40% 98%;
-    --primary: 43 87% 69%;
+    --primary: 43 87% 69%;               /* Champagne Gold */
     --primary-foreground: 228 58% 11%;
     --primary-glow: 43 90% 75%;
-    --secondary: 192 73% 59%;
+    --secondary: 192 73% 59%;            /* Electric Cyan */
     --secondary-foreground: 228 58% 11%;
     --muted: 224 35% 20%;
     --muted-foreground: 215 20% 58%;
@@ -106,6 +118,10 @@ All colors MUST be HSL.
     --sidebar-accent-foreground: 210 40% 98%;
     --sidebar-border: 224 30% 22%;
     --sidebar-ring: 43 87% 69%;
+    /* Glassmorphism tokens */
+    --glass-bg: 224 38% 15% / 0.6;
+    --glass-border: 210 40% 98% / 0.10;
+    --glass-blur: 12px;
   }
 }
 
@@ -117,9 +133,24 @@ All colors MUST be HSL.
   body {
     @apply bg-background text-foreground;
     font-family: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
-    background-image: radial-gradient(ellipse at 20% 50%, hsl(224 42% 20% / 0.4) 0%, transparent 60%),
-                      radial-gradient(ellipse at 80% 20%, hsl(192 73% 30% / 0.15) 0%, transparent 50%),
-                      radial-gradient(ellipse at 60% 80%, hsl(43 87% 30% / 0.10) 0%, transparent 50%);
+    font-feature-settings: 'liga' 1, 'kern' 1;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Light mode body — subtle ivory warmth */
+  :root body {
+    background-image:
+      radial-gradient(ellipse at 15% 30%, hsl(181 60% 28% / 0.04) 0%, transparent 55%),
+      radial-gradient(ellipse at 85% 70%, hsl(42 55% 60% / 0.06) 0%, transparent 55%);
+    background-attachment: fixed;
+  }
+
+  /* Dark mode body — midnight depth */
+  .dark body {
+    background-image:
+      radial-gradient(ellipse at 20% 50%, hsl(224 42% 20% / 0.4) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, hsl(192 73% 30% / 0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 60% 80%, hsl(43 87% 30% / 0.10) 0%, transparent 50%);
     background-attachment: fixed;
   }
 
@@ -135,60 +166,110 @@ All colors MUST be HSL.
 @layer utilities {
   /* ── Glassmorphism ─────────────────────────────────────────────── */
   .glass {
-    background: hsl(224 38% 15% / 0.60);
+    background: hsl(0 0% 100% / 0.65);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
+    border: 1px solid hsl(181 60% 28% / 0.12);
+  }
+  .dark .glass {
+    background: hsl(224 38% 15% / 0.60);
     border: 1px solid hsl(210 40% 98% / 0.10);
   }
   .glass-subtle {
-    background: hsl(224 38% 15% / 0.40);
+    background: hsl(0 0% 100% / 0.45);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
+    border: 1px solid hsl(181 60% 28% / 0.08);
+  }
+  .dark .glass-subtle {
+    background: hsl(224 38% 15% / 0.40);
     border: 1px solid hsl(210 40% 98% / 0.08);
   }
   .glass-strong {
-    background: hsl(224 38% 12% / 0.80);
+    background: hsl(40 30% 97% / 0.88);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
+    border: 1px solid hsl(181 60% 28% / 0.14);
+  }
+  .dark .glass-strong {
+    background: hsl(224 38% 12% / 0.80);
     border: 1px solid hsl(210 40% 98% / 0.14);
   }
   .glass-card {
-    background: hsl(224 38% 15% / 0.55);
+    background: hsl(0 0% 100% / 0.80);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
+    border: 1px solid hsl(181 60% 28% / 0.10);
+    box-shadow: 0 4px 24px hsl(181 60% 28% / 0.06), 0 1px 3px hsl(210 15% 18% / 0.08);
+  }
+  .dark .glass-card {
+    background: hsl(224 38% 15% / 0.55);
     border: 1px solid hsl(210 40% 98% / 0.10);
     box-shadow: 0 8px 32px hsl(228 58% 5% / 0.40), inset 0 1px 0 hsl(210 40% 98% / 0.06);
   }
 
+  /* ── Premium card ──────────────────────────────────────────────── */
+  .premium-card {
+    background: hsl(0 0% 100%);
+    border: 1px solid hsl(38 18% 88%);
+    border-radius: 1rem;
+    box-shadow: 0 2px 12px hsl(181 60% 28% / 0.06), 0 1px 3px hsl(210 15% 18% / 0.06);
+    transition: box-shadow 250ms ease, transform 250ms ease;
+  }
+  .premium-card:hover {
+    box-shadow: 0 8px 32px hsl(181 60% 28% / 0.12), 0 2px 6px hsl(210 15% 18% / 0.08);
+    transform: translateY(-1px);
+  }
+  .dark .premium-card {
+    background: hsl(224 38% 15%);
+    border: 1px solid hsl(224 30% 26%);
+    box-shadow: 0 4px 24px hsl(228 58% 5% / 0.40);
+  }
+
   /* ── Glow effects ─────────────────────────────────────────────── */
   .glow-text {
-    text-shadow: 0 0 10px hsl(var(--accent) / 0.8), 0 0 20px hsl(var(--accent) / 0.5);
+    text-shadow: 0 0 10px hsl(var(--accent) / 0.6), 0 0 20px hsl(var(--accent) / 0.3);
   }
   .glow-primary {
-    text-shadow: 0 0 10px hsl(var(--primary-glow) / 0.8), 0 0 20px hsl(var(--primary-glow) / 0.5);
+    text-shadow: 0 0 10px hsl(var(--primary-glow) / 0.5), 0 0 20px hsl(var(--primary-glow) / 0.3);
   }
   .glow-gold {
+    text-shadow: 0 0 12px hsl(42 55% 60% / 0.7), 0 0 24px hsl(42 55% 60% / 0.35);
+  }
+  .dark .glow-gold {
     text-shadow: 0 0 12px hsl(43 87% 69% / 0.9), 0 0 24px hsl(43 87% 69% / 0.5);
+  }
+  .glow-teal {
+    text-shadow: 0 0 12px hsl(181 60% 28% / 0.7), 0 0 24px hsl(181 60% 28% / 0.35);
   }
   .glow-cyan {
     text-shadow: 0 0 12px hsl(192 73% 59% / 0.9), 0 0 24px hsl(192 73% 59% / 0.5);
   }
   .shadow-glow {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.18), 0 4px 16px hsl(210 15% 18% / 0.10);
+  }
+  .dark .shadow-glow {
     box-shadow: 0 0 20px hsl(var(--primary) / 0.25), 0 8px 24px hsl(228 58% 5% / 0.50);
   }
   .shadow-glow-gold {
+    box-shadow: 0 0 16px hsl(42 55% 60% / 0.22), 0 4px 12px hsl(210 15% 18% / 0.10);
+  }
+  .dark .shadow-glow-gold {
     box-shadow: 0 0 20px hsl(43 87% 69% / 0.35), 0 4px 16px hsl(228 58% 5% / 0.60);
   }
   .shadow-glow-accent {
-    box-shadow: 0 0 20px hsl(var(--accent) / 0.4), 0 0 40px hsl(var(--accent) / 0.2);
+    box-shadow: 0 0 20px hsl(var(--accent) / 0.25), 0 0 40px hsl(var(--accent) / 0.12);
   }
 
-  /* ── Micro-interaction: button hover lift + gold glow ──────────── */
+  /* ── Micro-interaction: button hover lift ─────────────────────── */
   .btn-elegant {
     transition: transform 200ms ease-in-out, box-shadow 200ms ease-in-out;
   }
   .btn-elegant:hover {
     transform: translateY(-1px) scale(1.02);
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.30), 0 6px 20px hsl(210 15% 18% / 0.12);
+  }
+  .dark .btn-elegant:hover {
     box-shadow: 0 0 20px hsl(43 87% 69% / 0.45), 0 6px 20px hsl(228 58% 5% / 0.50);
   }
 
@@ -203,18 +284,43 @@ All colors MUST be HSL.
 
   /* ── Gradient text ───────────────────────────────────────────── */
   .gradient-text {
+    background: linear-gradient(135deg, hsl(181 60% 32%), hsl(42 55% 55%));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .dark .gradient-text {
     background: linear-gradient(135deg, hsl(43 87% 69%), hsl(192 73% 59%));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
+  /* ── Teal divider ─────────────────────────────────────────────── */
+  .teal-divider {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, hsl(181 60% 32% / 0.4), transparent);
+    border: none;
+  }
+  .dark .teal-divider {
+    background: linear-gradient(90deg, transparent, hsl(43 87% 69% / 0.4), transparent);
+  }
+
+  /* ── Pulse animations ─────────────────────────────────────────── */
   .animate-pulse-glow {
     animation: pulse-glow 3s ease-in-out infinite;
   }
   @keyframes pulse-glow {
     0%, 100% { transform: scale(1); opacity: 1; }
     50%       { transform: scale(1.05); opacity: 0.9; }
+  }
+
+  .live-dot {
+    animation: live-pulse 1.4s ease-in-out infinite;
+  }
+  @keyframes live-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 hsl(142 71% 45% / 0.7); }
+    50%       { box-shadow: 0 0 0 6px hsl(142 71% 45% / 0); }
   }
 
   .shield-glow-animated {
@@ -244,9 +350,7 @@ All colors MUST be HSL.
 
   @keyframes gradient {
     0%, 100% { background-position: 0% 50%; }
-    50% {
-      background-position: 100% 50%;
-    }
+    50%       { background-position: 100% 50%; }
   }
 
   .animate-gradient {
