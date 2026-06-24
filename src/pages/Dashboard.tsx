@@ -224,7 +224,6 @@ export default function Dashboard() {
 
           <div className="flex items-center gap-1 shrink-0">
             <ChatButton onClick={() => { setChatOpen(true); setUnreadChat(0); }} unreadCount={unreadChat} />
-            <ThemeToggle />
             <LiveStatus />
           </div>
         </div>
