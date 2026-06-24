@@ -60,8 +60,7 @@ export function ClassificationChart({ data }: ClassificationChartProps) {
 
   const buildOptions = () => ({
     responsive: true,
-    maintainAspectRatio: true,
-    aspectRatio: 1,
+    maintainAspectRatio: false,
     plugins: {
       legend: {
         display: true,
@@ -71,6 +70,7 @@ export function ClassificationChart({ data }: ClassificationChartProps) {
           font: { size: 12 },
           padding: 15,
           usePointStyle: true,
+          pointStyle: 'circle' as const,
           pointStyleWidth: 10,
         }
       },
@@ -124,7 +124,7 @@ export function ClassificationChart({ data }: ClassificationChartProps) {
 
   return (
     <div className="w-full h-full flex items-center justify-center p-4">
-      <div className="w-full max-w-2xl aspect-square">
+      <div className="w-full" style={{ aspectRatio: '1/1', maxWidth: '420px', margin: '0 auto' }}>
         <Bubble ref={chartRef} data={chartData} options={buildOptions()} />
       </div>
     </div>

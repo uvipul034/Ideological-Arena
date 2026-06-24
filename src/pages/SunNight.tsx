@@ -17,12 +17,14 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import {
   Upload, Loader2, Pin, Sparkles, MessageSquare,
-  BarChart3, Search, SortAsc, TrendingUp
+  BarChart3, Search, SortAsc, TrendingUp, Radio
 } from 'lucide-react';
 import PostCard from '@/components/common/PostCard';
 import QuizCard from '@/components/common/QuizCard';
 import CreateQuizDialog from '@/components/common/CreateQuizDialog';
 import JEEQuizManagement from '@/components/sunnight/JEEQuizManagement';
+import { RealityInjectionFeed } from '@/components/sunnight/RealityInjectionFeed';
+import { RealityInjectionAdmin } from '@/components/sunnight/RealityInjectionAdmin';
 import { PostDataProvider } from '@/contexts/PostDataContext';
 import { CreatePost } from '@/components/posts/CreatePost';
 import type { Post, Quiz } from '@/types';
@@ -170,7 +172,7 @@ export default function SunNight() {
 
           {/* ── Tabs ── */}
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-            <TabsList className="grid w-full grid-cols-2 mb-8 h-11 bg-muted/60 border border-border rounded-xl">
+            <TabsList className="grid w-full grid-cols-3 mb-8 h-11 bg-muted/60 border border-border rounded-xl">
               <TabsTrigger
                 value="posts"
                 className="gap-2 rounded-lg text-sm font-medium data-[state=active]:bg-primary data-[state=active]:text-primary-foreground transition-all duration-200"
@@ -183,8 +185,16 @@ export default function SunNight() {
                 className="gap-2 rounded-lg text-sm font-medium data-[state=active]:bg-primary data-[state=active]:text-primary-foreground transition-all duration-200"
               >
                 <BarChart3 className="h-4 w-4" />
-                <span className="hidden sm:inline">JEE – Quizzes & Debates</span>
+                <span className="hidden sm:inline">JEE – Quizzes</span>
                 <span className="sm:hidden">Quizzes</span>
+              </TabsTrigger>
+              <TabsTrigger
+                value="reality"
+                className="gap-2 rounded-lg text-sm font-medium data-[state=active]:bg-primary data-[state=active]:text-primary-foreground transition-all duration-200"
+              >
+                <Radio className="h-4 w-4" />
+                <span className="hidden sm:inline">Reality Injection</span>
+                <span className="sm:hidden">Reality</span>
               </TabsTrigger>
             </TabsList>
 
@@ -300,8 +310,7 @@ export default function SunNight() {
             </TabsContent>
 
             {/* ── Quizzes Tab ── */}
-            <TabsContent value="quizzes" className="space-y-6">
-              <div className="relative">
+            <TabsContent value="quizzes" className="space-y-6">              <div className="relative">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <Input
                   placeholder="Search quizzes, polls, debates…"
@@ -372,6 +381,13 @@ export default function SunNight() {
                 )
               )}
             </TabsContent>
+
+            {/* ── Reality Injection Tab ── */}
+            <TabsContent value="reality" className="space-y-6">
+              {isOverlord && <RealityInjectionAdmin />}
+              <RealityInjectionFeed />
+            </TabsContent>
+
           </Tabs>
         </div>
       </div>

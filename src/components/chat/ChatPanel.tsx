@@ -403,16 +403,18 @@ export function ChatPanel({ open, onOpenChange, currentUserId, unreadCount, onRe
           </TabsContent>
 
           {/* ── Direct Messages ── */}
-          <TabsContent value="dm" className="flex-1 flex flex-col min-h-0 mt-0" style={{ overflow: 'hidden' }}>
+          <TabsContent value="dm" className="flex-1 flex flex-col min-h-0 mt-0 overflow-hidden">
             {!selectedUser ? (
-              <div className="flex flex-col h-full min-h-0">
-                <div className="px-3 py-2 border-b border-border/60 bg-muted/10">
+              <div className="flex flex-col min-h-0" style={{ height: '100%' }}>
+                {/* Search — fixed, never scrolls */}
+                <div className="px-3 py-2 border-b border-border/60 bg-muted/10 shrink-0">
                   <div className="relative">
                     <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
                     <Input value={searchQuery} onChange={e => setSearchQuery(e.target.value)} placeholder="Search users…" className="pl-8 h-8 text-xs bg-background" />
                   </div>
                 </div>
-                <ScrollArea className="flex-1">
+                {/* Scrollable user list */}
+                <div className="flex-1 overflow-y-auto min-h-0">
                   {dmConversations.length === 0 ? (
                     <p className="text-center text-sm text-muted-foreground py-10">No users found</p>
                   ) : (
@@ -464,7 +466,7 @@ export function ChatPanel({ open, onOpenChange, currentUserId, unreadCount, onRe
                       </button>
                     ))
                   )}
-                </ScrollArea>
+                </div>
               </div>
             ) : (
               <div className="flex flex-col flex-1 min-h-0">
